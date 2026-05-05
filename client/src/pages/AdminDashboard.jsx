@@ -72,7 +72,7 @@ function AdminDashboard({ onLogout }) {
   const handleDownloadInvoices = async () => {
     try {
       const res = await fetch(
-        "http://localhost:5000/api/orders/download-invoices"
+        "https://exotic-veggies-poc.onrender.com/api/orders/download-invoices"
       );
 
       // ❌ If no invoices
@@ -183,7 +183,7 @@ function AdminDashboard({ onLogout }) {
           <button
             style={styles.downloadBtn}
             onClick={() =>
-              window.open("http://localhost:5000/api/orders/download-csv")
+              window.open("https://exotic-veggies-poc.onrender.com/api/orders/download-csv")
             }
             onMouseOver={e => e.target.style.opacity = "0.85"}
             onMouseOut={e => e.target.style.opacity = "1"}
@@ -266,7 +266,7 @@ function AdminDashboard({ onLogout }) {
                         <button
                           style={styles.actionBtn}
                           onClick={() => {
-                            window.open(`http://localhost:5000/api/orders/${order.id}/invoice`);
+                            window.open(`https://exotic-veggies-poc.onrender.com/api/orders/${order.id}/invoice`);
                             setTimeout(fetchOrders, 500); // 🔥 refresh UI
                           }}
                         >
