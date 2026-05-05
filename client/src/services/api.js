@@ -5,60 +5,70 @@ const API = axios.create({
   baseURL: 'https://exotic-veggies-poc.onrender.com/api'
 });
 
+// 🔐 Attach token to every request
+API.interceptors.request.use((req) => {
+  const token = localStorage.getItem("token");
+
+  if (token) {
+    req.headers.Authorization = `Bearer ${token}`;
+  }
+
+  return req;
+});
+
+// =======================
+// 🔐 AUTH
+// =======================
+
+export const loginUser = (data) =>
+  API.post('/auth/login', data);
 
 // =======================
 // 🟢 PRODUCTS
 // =======================
 
-// Get all products
-export const getProducts = () => API.get('/products');
+export const getProducts = () =>
+  API.get('/products');
 
-// Update product (Admin)
 export const updateProduct = (id, data) =>
   API.patch(`/products/${id}`, data);
-
 
 // =======================
 // 🔵 ORDERS
 // =======================
 
-// Create order (Customer)
 export const createOrder = (data) =>
   API.post('/orders', data);
 
-// Get all orders (Admin)
 export const getOrders = () =>
   API.get('/orders');
 
-// Approve single order
 export const approveOrder = (id) =>
   API.patch(`/orders/${id}/approve`);
 
-// Approve all orders
 export const approveAll = () =>
   API.patch('/orders/approve-all');
-
 
 // =======================
 // 🟠 INVOICES
 // =======================
 
-// Generate invoice
 export const generateInvoice = (id) =>
   API.post(`/invoices/${id}`);
-
 
 // =======================
 // 🔴 ORDER WINDOW
 // =======================
 
-// Get order window status
 export const getOrderWindow = () =>
   API.get('/order-window');
 
-// Toggle order window
 export const toggleWindow = (isOpen) =>
   API.patch('/order-window', { isOpen });
 
+// =======================
+// 🟣 CUSTOMER ORDERS
+// =======================
+
 export const getCustomerOrders = (phone) =>
-  axios.get(`/api/orders/customer-orders?phone=${phone}`);
+  API.get(`/orders/customer-orders?phone=${phone}`);

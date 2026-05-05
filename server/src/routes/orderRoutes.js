@@ -13,10 +13,12 @@ import {
   getOrdersByCustomer
 } from '../controllers/orderController.js';
 
+import { protect } from "../middleware/auth.js";
+
 const router = express.Router();
 
-router.get('/', getAllOrders);
-router.post('/', createOrder);
+router.get('/',protect, getAllOrders);
+router.post('/', protect, createOrder);
 
 // ✅ IMPORTANT
 router.patch('/approve-all', approveAllOrders);

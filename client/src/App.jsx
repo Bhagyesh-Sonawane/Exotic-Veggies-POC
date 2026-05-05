@@ -8,28 +8,30 @@ import useStore from './store/useStore';
 import { getOrderWindow } from './services/api';
 
 function App() {
-  const [user, setUser] = useState(null);
+
+  // ✅ Load user from localStorage (only once)
+  const [user, setUser] = useState(() => {
+    const stored = localStorage.getItem("user");
+    return stored ? JSON.parse(stored) : null;
+  });
 
   const setOrderWindow = useStore((state) => state.setOrderWindow);
 
-  // 🔐 Load user from localStorage
-  useEffect(() => {
-    const savedUser = localStorage.getItem("user");
+  // 🔥 LOGIN HANDLER (store user + token)
+  const handleLogin = (data) => {
+    // data = { user, token }
+    setUser(data.user);
 
-    if (savedUser) {
-      setUser(JSON.parse(savedUser));
-    }
-  }, []);
-
-  // 🔄 Save user to localStorage
-  const handleLogin = (userData) => {
-    localStorage.setItem("user", JSON.stringify(userData));
-    setUser(userData);
+    localStorage.setItem("user", JSON.stringify(data.user));
+    localStorage.setItem("token", data.token); // 🔥 IMPORTANT
   };
 
+  // 🔥 LOGOUT HANDLER (clear everything)
   const handleLogout = () => {
-    localStorage.removeItem("user");
     setUser(null);
+
+    localStorage.removeItem("user");
+    localStorage.removeItem("token"); // 🔥 IMPORTANT
   };
 
   // 🔥 Fetch order window
@@ -39,6 +41,7 @@ function App() {
     });
   }, []);
 
+  // 🔐 ROUTING LOGIC
   if (!user) {
     return <LoginPage onLogin={handleLogin} />;
   }

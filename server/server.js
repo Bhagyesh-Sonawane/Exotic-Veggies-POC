@@ -5,6 +5,7 @@ import orderRoutes from './src/routes/orderRoutes.js';
 import orderWindowRoutes from './src/routes/orderWindowRoutes.js';
 import productRoutes from './src/routes/productRoutes.js';
 import invoiceRoutes from './src/routes/invoiceRoutes.js';
+import authRoutes from "./src/routes/authRoutes.js";
 
 // ✅ CREATE APP
 const app = express();
@@ -18,7 +19,7 @@ app.use('/api/orders', orderRoutes);
 app.use('/api/order-window', orderWindowRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/invoices', invoiceRoutes);
-
+app.use("/api/auth", authRoutes);
 // ✅ TEST ROUTE
 app.get('/', (req, res) => {
   res.send('API Running...');

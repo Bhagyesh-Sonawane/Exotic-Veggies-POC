@@ -135,9 +135,12 @@ function CustomerOrderPage({ user, onLogout }) {
 
       <div style={styles.container}>
         <h2 style={styles.heading}>🥦 Product Dashboard</h2>
-
+        <button style={styles.logoutBtn} onClick={onLogout}>
+          Logout
+        </button>
         {/* 🔹 TOP NAV */}
         <div style={styles.topNav}>
+
           <button
             style={view === "products" ? styles.activeTab : styles.tab}
             onClick={() => setView("products")}
@@ -254,6 +257,22 @@ const styles = {
     padding: 20,
     background: "#f4f6f8",
     minHeight: "100vh"
+  },
+
+  header: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 20
+  },
+
+  logoutBtn: {
+    padding: "6px 12px",
+    background: "#d32f2f",
+    color: "#fff",
+    border: "none",
+    borderRadius: 6,
+    cursor: "pointer"
   },
 
   container: {

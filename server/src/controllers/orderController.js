@@ -105,8 +105,10 @@ export const downloadCSV = (req, res) => {
 export const getOrdersByCustomer = (req, res) => {
   const { phone } = req.query;
 
+  const normalize = (num) => String(num).replace(/\D/g, "");
+
   const userOrders = db.orders.filter(
-    o => o.customerPhone === phone
+    o => normalize(o.customerPhone) === normalize(phone)
   );
 
   res.json(userOrders);
